@@ -28,6 +28,22 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 58px;
+  }
+}
+
 body {
   font-family: var(--font-family);
   color: var(--color-text);

@@ -72,13 +72,43 @@
     });
   }
 
-  /* ---------- Active Nav Link ---------- */
+  /* ---------- Active Nav Link & Smooth Home/Logo Scroll ---------- */
+  function setActiveNav(href) {
+    navLinks.forEach((item) => {
+      item.classList.toggle("active", item.getAttribute("href") === href);
+    });
+  }
+
+  function handleHomeClick(event) {
+    const path = window.location.pathname;
+    const isRootPage = path === "/" || path.endsWith("/index.html");
+
+    if (!isRootPage) {
+      event.preventDefault();
+      window.location.href = "/";
+      return;
+    }
+
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setActiveNav("#home");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#home");
+    }
+    if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+      closeDrawer();
+    }
+  }
+
+  document.querySelectorAll('.brand-logo, a[href="#home"]').forEach((el) => {
+    el.addEventListener("click", handleHomeClick);
+  });
+
   navLinks.forEach((link) => {
+    const targetHref = link.getAttribute("href");
+    if (targetHref === "#home") return;
     link.addEventListener("click", () => {
-      const targetHref = link.getAttribute("href");
-      navLinks.forEach((item) => {
-        item.classList.toggle("active", item.getAttribute("href") === targetHref);
-      });
+      setActiveNav(targetHref);
       if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
         closeDrawer();
       }
@@ -511,22 +541,38 @@
   }
 
   /* ---------- Scroll Spy Active Navigation ---------- */
-  const spySections = Array.from(document.querySelectorAll("header[id], section[id]"));
-  if ("IntersectionObserver" in window && spySections.length > 0) {
-    const spyObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("id");
-            if (!id) return;
-            navLinks.forEach((link) => {
-              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-    spySections.forEach((sec) => spyObserver.observe(sec));
+  const spySections = Array.from(document.querySelectorAll("section[id]"));
+  let spyTicking = false;
+
+  function updateScrollSpy() {
+    spyTicking = false;
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+
+    if (scrollY < 160) {
+      setActiveNav("#home");
+      return;
+    }
+
+    const offset = (header ? header.offsetHeight : 100) + 40;
+    let currentId = "home";
+    for (const sec of spySections) {
+      const top = sec.getBoundingClientRect().top + scrollY - offset;
+      if (scrollY >= top) {
+        currentId = sec.getAttribute("id");
+      }
+    }
+    setActiveNav(`#${currentId}`);
   }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!spyTicking) {
+        spyTicking = true;
+        requestAnimationFrame(updateScrollSpy);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollSpy();
 })();
