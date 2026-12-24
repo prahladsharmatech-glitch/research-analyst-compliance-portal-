@@ -143,6 +143,8 @@
     { selector: ".pricing-card", className: "" },
     { selector: ".faq-item", className: "" },
     { selector: ".stats-strip", className: "" },
+    { selector: ".disclosure-card", className: "" },
+    { selector: ".sample-report-bar", className: "" },
     { selector: ".contact-cta-card", className: "" },
   ];
 
@@ -575,4 +577,119 @@
     { passive: true }
   );
   updateScrollSpy();
+
+  /* ---------- Compliance Navbar Dropdown ---------- */
+  const complianceDropdown = document.getElementById("complianceDropdown");
+  const complianceDropdownBtn = document.getElementById("complianceDropdownBtn");
+
+  function closeComplianceDropdown() {
+    if (!complianceDropdown || !complianceDropdownBtn) return;
+    complianceDropdown.classList.remove("is-open");
+    complianceDropdownBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (complianceDropdown && complianceDropdownBtn) {
+    complianceDropdownBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = !complianceDropdown.classList.contains("is-open");
+      complianceDropdown.classList.toggle("is-open", willOpen);
+      complianceDropdownBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!complianceDropdown.contains(event.target)) {
+        closeComplianceDropdown();
+      }
+    });
+  }
+
+  /* ---------- Compliance Tabs (Charter / Grievance) ---------- */
+  const complianceTabs = document.querySelectorAll("[data-tab-target]");
+  const compliancePanels = {
+    charter: document.getElementById("panel-charter"),
+    grievance: document.getElementById("panel-grievance"),
+  };
+
+  function activateComplianceTab(targetKey) {
+    if (!compliancePanels[targetKey]) return;
+    complianceTabs.forEach((tab) => {
+      const isMatch = tab.dataset.tabTarget === targetKey;
+      tab.classList.toggle("is-active", isMatch);
+      tab.setAttribute("aria-selected", String(isMatch));
+    });
+    Object.entries(compliancePanels).forEach(([key, panel]) => {
+      if (!panel) return;
+      const isMatch = key === targetKey;
+      panel.classList.toggle("is-active", isMatch);
+      panel.hidden = !isMatch;
+    });
+  }
+
+  complianceTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activateComplianceTab(tab.dataset.tabTarget);
+    });
+  });
+
+  document.querySelectorAll("[data-compliance-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+      activateComplianceTab(link.dataset.complianceTab);
+      closeComplianceDropdown();
+      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+  });
+
+  /* ---------- Sample Research Report Modal ---------- */
+  const reportModal = document.getElementById("reportModal");
+  const openSampleReportBtn = document.getElementById("openSampleReport");
+  const reportModalClose = document.getElementById("reportModalClose");
+  const reportCloseFooter = document.getElementById("reportCloseFooter");
+  const reportRequestBtn = document.getElementById("reportRequestBtn");
+
+  function openReportModal() {
+    if (!reportModal) return;
+    reportModal.hidden = false;
+    reportModal.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      reportModal.classList.add("is-open");
+    });
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeReportModal() {
+    if (!reportModal) return;
+    reportModal.classList.remove("is-open");
+    reportModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+    setTimeout(() => {
+      if (!reportModal.classList.contains("is-open")) {
+        reportModal.hidden = true;
+      }
+    }, 220);
+  }
+
+  if (openSampleReportBtn) openSampleReportBtn.addEventListener("click", openReportModal);
+  if (reportModalClose) reportModalClose.addEventListener("click", closeReportModal);
+  if (reportCloseFooter) reportCloseFooter.addEventListener("click", closeReportModal);
+  if (reportRequestBtn) {
+    reportRequestBtn.addEventListener("click", () => {
+      closeReportModal();
+    });
+  }
+  if (reportModal) {
+    reportModal.addEventListener("click", (event) => {
+      if (event.target === reportModal) closeReportModal();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeComplianceDropdown();
+      if (reportModal && reportModal.classList.contains("is-open")) {
+        closeReportModal();
+      }
+    }
+  });
 })();

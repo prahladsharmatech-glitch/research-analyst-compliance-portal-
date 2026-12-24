@@ -48,6 +48,31 @@
           <a href="#about" class="nav-link">About Us</a>
           <a href="#services" class="nav-link">Our Services</a>
           <a href="#pricing" class="nav-link">Pricing</a>
+          <div class="nav-dropdown" id="complianceDropdown">
+            <button
+              type="button"
+              class="nav-link nav-dropdown-trigger"
+              id="complianceDropdownBtn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="complianceMenu"
+            >
+              <span>Compliance</span>
+              <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu" id="complianceMenu" role="menu">
+              <a href="#compliance" class="dropdown-item" role="menuitem" data-compliance-tab="charter">
+                <strong>Investor Charter &amp; Disclosures</strong>
+                <span>Registration, conflicts &amp; MITC</span>
+              </a>
+              <a href="#compliance" class="dropdown-item" role="menuitem" data-compliance-tab="grievance">
+                <strong>Grievance Redressal</strong>
+                <span>Monthly complaint board &amp; SCORES</span>
+              </a>
+            </div>
+          </div>
           <a href="#faq" class="nav-link">FAQ</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
@@ -56,7 +81,7 @@
           <button
             type="button"
             class="btn btn-primary header-cta"
-            data-open-modal="General Inquiry"
+            data-open-modal="Get Started"
           >
             <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -67,7 +92,7 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span>Contact Us</span>
+            <span>Get Started</span>
           </button>
 
           <button
@@ -129,6 +154,10 @@
         <a href="#pricing" class="drawer-link">
           <img src="Assets - Images & Icons/Pricing.png" alt="" width="24" height="24" aria-hidden="true" />
           <span>Pricing</span>
+        </a>
+        <a href="#compliance" class="drawer-link" data-compliance-tab="charter">
+          <img src="Assets - Images & Icons/Regulatory Clarity.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>Compliance</span>
         </a>
         <a href="#faq" class="drawer-link">
           <img src="Assets - Images & Icons/FAQ.png" alt="" width="24" height="24" aria-hidden="true" />
@@ -519,6 +548,235 @@
               </button>
             </article>
           </div>
+
+          <div class="sample-report-bar">
+            <div class="sample-report-copy">
+              <strong>Want to see how our compliant research looks?</strong>
+              <span>Preview a sample structured report with target, stop loss, rationale, and disclosures.</span>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary sample-report-trigger"
+              id="openSampleReport"
+            >
+              <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>View Sample Report</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3.5: COMPLIANCE (INVESTOR CHARTER & GRIEVANCE REDRESSAL) -->
+      <section class="compliance-section" id="compliance" aria-labelledby="compliance-heading">
+        <div class="container">
+          <div class="section-heading-center">
+            <h2 id="compliance-heading" class="section-title">
+              Regulatory <span class="text-primary">Compliance &amp; Disclosures</span>
+            </h2>
+            <p class="section-subtitle">
+              Transparent investor charter details, conflict disclosures, and monthly grievance redressal status.
+            </p>
+          </div>
+
+          <div class="compliance-tabs" role="tablist" aria-label="Compliance disclosures">
+            <button
+              type="button"
+              class="compliance-tab is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-charter"
+              id="tab-charter"
+              data-tab-target="charter"
+            >
+              Investor Charter &amp; Disclosures
+            </button>
+            <button
+              type="button"
+              class="compliance-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-grievance"
+              id="tab-grievance"
+              data-tab-target="grievance"
+            >
+              Grievance Redressal (Complaint Board)
+            </button>
+          </div>
+
+          <!-- TAB PANEL 1: INVESTOR CHARTER -->
+          <div
+            class="compliance-panel is-active"
+            id="panel-charter"
+            role="tabpanel"
+            aria-labelledby="tab-charter"
+          >
+            <div class="disclosure-grid">
+              <article class="disclosure-card">
+                <h3 class="disclosure-title">Registration Details</h3>
+                <dl class="disclosure-list">
+                  <div>
+                    <dt>Entity Type</dt>
+                    <dd>SEBI Registered Research Analyst (Template)</dd>
+                  </div>
+                  <div>
+                    <dt>Registration No.</dt>
+                    <dd>INH000XXXXXX (Placeholder)</dd>
+                  </div>
+                  <div>
+                    <dt>Validity</dt>
+                    <dd>Perpetual (Subject to periodic compliance)</dd>
+                  </div>
+                  <div>
+                    <dt>Registered Office</dt>
+                    <dd>Mumbai, Maharashtra, India</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <article class="disclosure-card">
+                <h3 class="disclosure-title">Conflict-of-Interest Disclosures</h3>
+                <ul class="disclosure-bullets">
+                  <li>Research analysts maintain strict independence between research reports and commercial engagements.</li>
+                  <li>Any material financial interest (1% or more shareholding) in covered securities is disclosed directly inside the report.</li>
+                  <li>Compensation is never linked to specific investment banking, brokerage, or recommendation outcomes.</li>
+                  <li>Third-party data sources are vetted and cited for audit traceability.</li>
+                </ul>
+              </article>
+
+              <article class="disclosure-card disclosure-card-wide">
+                <h3 class="disclosure-title">Most Important Terms &amp; Conditions (MITC)</h3>
+                <div class="mitc-grid">
+                  <div class="mitc-item">
+                    <strong>No Guaranteed Returns</strong>
+                    <p>Recommendations are based on public information and analytical models; markets carry inherent risk.</p>
+                  </div>
+                  <div class="mitc-item">
+                    <strong>Advisory Scope</strong>
+                    <p>Services cover research reports and general market insights, not discretionary portfolio execution.</p>
+                  </div>
+                  <div class="mitc-item">
+                    <strong>Fee Transparency</strong>
+                    <p>All subscription fees are collected strictly via documented, regulated banking channels—never cash.</p>
+                  </div>
+                  <div class="mitc-item">
+                    <strong>Investor Rights</strong>
+                    <p>Clients are entitled to timely disclosures, transparent billing, and fair grievance escalation.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: GRIEVANCE REDRESSAL -->
+          <div
+            class="compliance-panel"
+            id="panel-grievance"
+            role="tabpanel"
+            aria-labelledby="tab-grievance"
+            hidden
+          >
+            <div class="table-card">
+              <div class="table-card-head">
+                <div>
+                  <h3 class="disclosure-title">Monthly Complaint Board</h3>
+                  <p class="table-note">Illustrative sample format showing monthly grievance tracking metrics.</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="complaint-table">
+                  <thead>
+                    <tr>
+                      <th>Sr. No.</th>
+                      <th>Month</th>
+                      <th>Pending from last month</th>
+                      <th>Received</th>
+                      <th>Resolved</th>
+                      <th>Total Pending</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>July 2026</td>
+                      <td>0</td>
+                      <td>1</td>
+                      <td>1</td>
+                      <td><span class="status-pill is-clear">0</span></td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>August 2026</td>
+                      <td>0</td>
+                      <td>2</td>
+                      <td>2</td>
+                      <td><span class="status-pill is-clear">0</span></td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>September 2026</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td><span class="status-pill is-clear">0</span></td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>October 2026</td>
+                      <td>0</td>
+                      <td>1</td>
+                      <td>1</td>
+                      <td><span class="status-pill is-clear">0</span></td>
+                    </tr>
+                    <tr>
+                      <td>5</td>
+                      <td>November 2026</td>
+                      <td>0</td>
+                      <td>1</td>
+                      <td>0</td>
+                      <td><span class="status-pill is-pending">1</span></td>
+                    </tr>
+                    <tr>
+                      <td>6</td>
+                      <td>December 2026</td>
+                      <td>1</td>
+                      <td>0</td>
+                      <td>1</td>
+                      <td><span class="status-pill is-clear">0</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="officer-card">
+              <div class="officer-info">
+                <h3 class="disclosure-title">Compliance Officer Contact</h3>
+                <p><strong>Name:</strong> Compliance Desk (Placeholder)</p>
+                <p><strong>Email:</strong> compliance@researchportal-example.com</p>
+                <p><strong>Phone:</strong> +91 22 4000 0000 (Mon–Fri, 10:00 AM – 6:00 PM IST)</p>
+              </div>
+              <div class="officer-actions">
+                <a
+                  href="https://scores.sebi.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                >
+                  Visit SCORES Portal ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  data-open-modal="General Inquiry"
+                >
+                  Raise a Grievance
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -652,12 +910,104 @@
           <a href="#about">About Us</a>
           <a href="#services">Our Services</a>
           <a href="#pricing">Pricing</a>
+          <a href="#compliance">Compliance</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </nav>
         <p class="footer-copy">&copy; 2026 Compliance Solutions. All rights reserved.</p>
       </div>
+      <div class="disclaimer-strip" role="note" aria-label="Market risk disclaimer">
+        <div class="container">
+          <p>
+            <strong>Disclaimer:</strong> Investments in securities market are subject to market
+            risks. Read all the related documents carefully before investing.
+          </p>
+        </div>
+      </div>
     </footer>
+  </div>
+
+  <!-- ==================== SAMPLE RESEARCH REPORT MODAL ==================== -->
+  <div class="modal-backdrop" id="reportModal" hidden aria-hidden="true">
+    <div
+      class="modal-dialog modal-dialog-wide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reportModalTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <span class="report-chip">Illustrative Sample Report</span>
+          <h2 id="reportModalTitle" class="modal-title">Acme Tech Industries Ltd.</h2>
+          <p class="modal-subtitle">NSE: ACMETECH &bull; Information Technology &bull; Equity Research</p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="reportModalClose"
+          aria-label="Close sample report"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="#282828" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="report-metrics">
+        <div class="report-metric">
+          <span class="metric-label">Recommendation</span>
+          <span class="rec-badge is-buy">BUY</span>
+        </div>
+        <div class="report-metric">
+          <span class="metric-label">Current Price</span>
+          <strong class="metric-value">₹1,265</strong>
+        </div>
+        <div class="report-metric">
+          <span class="metric-label">Target Price</span>
+          <strong class="metric-value is-target">₹1,480 <small>(+17.0%)</small></strong>
+        </div>
+        <div class="report-metric">
+          <span class="metric-label">Stop Loss</span>
+          <strong class="metric-value is-sl">₹1,190</strong>
+        </div>
+      </div>
+
+      <div class="report-body">
+        <div class="report-block">
+          <h3>Investment Rationale</h3>
+          <ul class="disclosure-bullets">
+            <li>Consistent 18% YoY recurring cloud revenue growth supported by multi-year enterprise contracts.</li>
+            <li>Operating margin expansion of ~160 bps driven by automation and lower subcontractor costs.</li>
+            <li>Strong net-cash balance sheet with healthy free cash flow conversion over the last 6 quarters.</li>
+          </ul>
+        </div>
+
+        <div class="report-block">
+          <h3>Key Risks</h3>
+          <p>
+            Currency volatility, potential slowdown in client IT budgets, and margin pressure from
+            talent attrition remain primary downside risks.
+          </p>
+        </div>
+
+        <div class="report-disclaimer">
+          <strong>Sample Disclosure:</strong> This preview uses fictional data solely to demonstrate
+          report layout and compliance formatting. It is not investment advice.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="reportCloseFooter">Close Preview</button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          id="reportRequestBtn"
+          data-open-modal="Book A Consultation"
+        >
+          Request Full Template
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== CONTACT / CONSULTATION MODAL ==================== -->
