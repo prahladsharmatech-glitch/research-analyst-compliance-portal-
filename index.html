@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplifying Compliance for Research Analysts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-aura"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap">
+        <span class="splash-ring"></span>
+        <img
+          src="Assets - Images & Icons/Logo.png"
+          alt="Logo"
+          class="splash-logo"
+          width="158"
+          height="50"
+        />
+      </div>
+      <p class="splash-tagline">Simplifying Compliance</p>
+      <div class="splash-bar">
+        <div class="splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="page-wrapper">
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="site-header" id="home">
+      <div class="container header-inner">
+        <a href="#home" class="brand-logo" aria-label="Home">
+          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="158" height="50" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#services" class="nav-link">Our Services</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-primary header-cta"
+            data-open-modal="General Inquiry"
+          >
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M15.556 14.548l-.455.453s-1.083 1.076-4.038-1.862c-2.955-2.937-1.872-4.013-1.872-4.013l.287-.286c.707-.702.774-1.83.157-2.654L8.374 4.51C7.61 3.495 6.135 3.36 5.26 4.23L3.69 5.79c-.433.43-.723.988-.688 1.608.09 1.586.808 5.001 4.812 8.98 4.247 4.222 8.232 4.39 9.86 4.238.517-.048.965-.31 1.326-.67l1.42-1.41c.96-.955.69-2.593-.538-3.26l-1.91-1.038c-.806-.438-1.787-.308-2.416.31z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Contact Us</span>
+          </button>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-controls="mobileDrawer"
+            aria-expanded="false"
+          >
+            <img src="Assets - Images & Icons/Menu.png" alt="" width="24" height="24" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MOBILE / TABLET SLIDE-OUT DRAWER ==================== -->
+    <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    <aside
+      class="mobile-drawer"
+      id="mobileDrawer"
+      aria-label="Mobile navigation"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <a href="#home" class="brand-logo drawer-logo" aria-label="Home">
+          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="122" height="39" />
+        </a>
+        <button
+          type="button"
+          class="drawer-close"
+          id="drawerClose"
+          aria-label="Close menu"
+        >
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="#4356D6"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Drawer links">
+        <a href="#home" class="drawer-link active">
+          <img src="Assets - Images & Icons/Home.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>Home</span>
+        </a>
+        <a href="#about" class="drawer-link">
+          <img src="Assets - Images & Icons/AboutUs.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>About Us</span>
+        </a>
+        <a href="#services" class="drawer-link">
+          <img src="Assets - Images & Icons/Our Services.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>Our Services</span>
+        </a>
+        <a href="#pricing" class="drawer-link">
+          <img src="Assets - Images & Icons/Pricing.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>Pricing</span>
+        </a>
+        <a href="#faq" class="drawer-link">
+          <img src="Assets - Images & Icons/FAQ.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>FAQ</span>
+        </a>
+        <a href="#contact" class="drawer-link">
+          <img src="Assets - Images & Icons/Contact.png" alt="" width="24" height="24" aria-hidden="true" />
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <button
+          type="button"
+          class="btn btn-primary drawer-cta"
+          data-open-modal="General Inquiry"
+        >
+          <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15.556 14.548l-.455.453s-1.083 1.076-4.038-1.862c-2.955-2.937-1.872-4.013-1.872-4.013l.287-.286c.707-.702.774-1.83.157-2.654L8.374 4.51C7.61 3.495 6.135 3.36 5.26 4.23L3.69 5.79c-.433.43-.723.988-.688 1.608.09 1.586.808 5.001 4.812 8.98 4.247 4.222 8.232 4.39 9.86 4.238.517-.048.965-.31 1.326-.67l1.42-1.41c.96-.955.69-2.593-.538-3.26l-1.91-1.038c-.806-.438-1.787-.308-2.416.31z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Contact Us</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+      <!-- SECTION 1: HERO -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1 id="hero-heading" class="hero-title">
+              Simplifying
+              <span class="highlight-word">
+                Compliance
+                <img
+                  src="Assets - Images & Icons/underline-Vector.png"
+                  alt=""
+                  class="title-underline"
+                  aria-hidden="true"
+                />
+              </span>
+              For Research Analysts
+            </h1>
+
+            <p class="hero-description">
+              Stay focused on your insights—we’ll handle the compliance. Our expert
+              solutions ensure your research practices meet every regulatory
+              requirement with confidence and ease.
+            </p>
+
+            <ul class="hero-features">
+              <li>
+                <img
+                  src="Assets - Images & Icons/check-sign.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                />
+                <span>End-to-end compliance support</span>
+              </li>
+              <li>
+                <img
+                  src="Assets - Images & Icons/check-sign.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                />
+                <span>Regulatory filings made simple</span>
+              </li>
+              <li>
+                <img
+                  src="Assets - Images & Icons/check-sign.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                />
+                <span>Tailored solutions for independent analysts &amp; firms</span>
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn btn-primary hero-btn"
+                data-open-modal="Get Started"
+              >
+                Get Started
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline hero-btn"
+                data-open-modal="Book A Consultation"
+              >
+                Book A Consultation
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="Assets - Images & Icons/Banner Image.png"
+              alt="Research analyst illustration with 4.8 clients rating and trusted by 250+ professionals"
+              class="hero-image"
+              width="1109"
+              height="911"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WHY COMPLIANCE MATTERS -->
+      <section class="why-section" id="about" aria-labelledby="why-heading">
+        <div class="container why-inner">
+          <div class="why-header">
+            <h2 id="why-heading" class="why-title">
+              Why <span class="text-primary">Compliance Matters</span> for Research Analysts
+            </h2>
+            <p class="why-description">
+              In today’s regulatory environment, even a small oversight can lead to
+              penalties, reputational risks, and loss of client trust. We help Research
+              Analysts and firms navigate complex compliance requirements so they can
+              focus on delivering high-quality research without worry.
+            </p>
+            <img
+              src="Assets - Images & Icons/Vector2.png"
+              alt=""
+              class="decorative-arrow"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="why-grid" id="services">
+            <div class="why-visual">
+              <img
+                src="Assets - Images & Icons/Section2-Image.png"
+                alt="Analyst reviewing compliance metrics and performance charts"
+                class="why-image"
+                width="708"
+                height="721"
+              />
+            </div>
+
+            <div class="why-cards">
+              <article class="feature-card">
+                <div class="card-icon">
+                  <img
+                    src="Assets - Images & Icons/Regulatory Clarity.png"
+                    alt=""
+                    width="36"
+                    height="36"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Regulatory Clarity</h3>
+                  <p class="card-text">
+                    We decode complex compliance rules into simple, actionable steps.
+                  </p>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-icon">
+                  <img
+                    src="Assets - Images & Icons/Hassle-Free Filings Clarity.png"
+                    alt=""
+                    width="36"
+                    height="36"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Hassle-Free Filings Clarity</h3>
+                  <p class="card-text">
+                    From registration to ongoing reporting—we manage it end-to-end.
+                  </p>
+                </div>
+              </article>
+
+              <article class="feature-card">
+                <div class="card-icon">
+                  <img
+                    src="Assets - Images & Icons/Risk Protection.png"
+                    alt=""
+                    width="36"
+                    height="36"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">Risk Protection</h3>
+                  <p class="card-text">
+                    Stay ahead of audits, inspections, and compliance gaps with proactive support.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <img
+          src="Assets - Images & Icons/Vector1.png"
+          alt=""
+          class="decorative-chevrons"
+          aria-hidden="true"
+        />
+      </section>
+
+      <!-- SECTION 3: PRICING -->
+      <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-heading-center">
+            <h2 id="pricing-heading" class="section-title">
+              Transparent <span class="text-primary">Pricing Plans</span>
+            </h2>
+            <p class="section-subtitle">
+              Flexible compliance support tailored for independent research analysts and growing advisory firms.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <div class="pricing-top">
+                <h3 class="plan-name">Starter</h3>
+                <p class="plan-desc">For independent analysts getting registered and compliant.</p>
+                <div class="plan-price">
+                  <span class="price-amount">$149</span>
+                  <span class="price-period">/ month</span>
+                </div>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Initial registration guidance</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Quarterly regulatory filing reminders</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Standard disclosure templates</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Email support (48h response)</span>
+                </li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-outline plan-btn"
+                data-open-modal="Pricing Plan"
+                data-plan="Starter ($149/mo)"
+              >
+                Choose Starter
+              </button>
+            </article>
+
+            <article class="pricing-card is-featured">
+              <span class="plan-badge">Most Popular</span>
+              <div class="pricing-top">
+                <h3 class="plan-name">Professional</h3>
+                <p class="plan-desc">End-to-end compliance management for active analysts.</p>
+                <div class="plan-price">
+                  <span class="price-amount">$299</span>
+                  <span class="price-period">/ month</span>
+                </div>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Complete filing preparation &amp; submission</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Pre-publication report review</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Proactive audit readiness checks</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Dedicated compliance advisor</span>
+                </li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-primary plan-btn"
+                data-open-modal="Pricing Plan"
+                data-plan="Professional ($299/mo)"
+              >
+                Choose Professional
+              </button>
+            </article>
+
+            <article class="pricing-card">
+              <div class="pricing-top">
+                <h3 class="plan-name">Enterprise Firm</h3>
+                <p class="plan-desc">Custom governance and oversight for multi-analyst teams.</p>
+                <div class="plan-price">
+                  <span class="price-amount">Custom</span>
+                  <span class="price-period">annual billing</span>
+                </div>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Multi-seat compliance workflows</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Mock inspections &amp; audit defense</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Custom policy &amp; archive management</span>
+                </li>
+                <li>
+                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
+                  <span>Priority SLA &amp; quarterly workshops</span>
+                </li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-outline plan-btn"
+                data-open-modal="Pricing Plan"
+                data-plan="Enterprise Firm (Custom)"
+              >
+                Contact Sales
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: FAQ -->
+      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-inner">
+          <div class="section-heading-center">
+            <h2 id="faq-heading" class="section-title">
+              Frequently Asked <span class="text-primary">Questions</span>
+            </h2>
+            <p class="section-subtitle">
+              Quick answers about how we simplify regulatory compliance for research analysts.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>Who is this compliance service designed for?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  We support independent Research Analysts, boutique advisory practices, and
+                  institutional research teams who want reliable regulatory filings, disclosure
+                  reviews, and proactive audit readiness without maintaining a large in-house legal team.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Do you handle registration and ongoing periodic filings?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Yes. From initial application documentation and policy setup to recurring
+                  quarterly and annual compliance filings, we manage deadlines and submissions
+                  end-to-end so nothing falls through the cracks.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How quickly can we get started after booking a consultation?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  After your discovery consultation, onboarding typically completes within 3 to 5
+                  business days. We review your current disclosures, flag urgent compliance gaps,
+                  and set up your filing calendar right away.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How do you prepare our firm for regulatory audits or inspections?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  We run structured pre-audit checklists, verify record retention across reports
+                  and client disclosures, and help you respond swiftly with organized evidence
+                  packets whenever regulators request documentation.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Can we upgrade or switch plans as our team grows?</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+              <div class="faq-answer">
+                <p>
+                  Absolutely. You can move between Starter, Professional, and Enterprise plans
+                  at any billing cycle with zero disruption to your active compliance schedule.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CONTACT CTA -->
+      <section class="contact-cta-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-cta-card">
+            <div class="contact-cta-copy">
+              <h2 id="contact-heading" class="contact-cta-title">
+                Ready to Simplify Your Compliance Workflow?
+              </h2>
+              <p class="contact-cta-text">
+                Speak with a specialist to review your regulatory requirements and get a
+                tailored compliance roadmap.
+              </p>
+            </div>
+            <div class="contact-cta-actions">
+              <button
+                type="button"
+                class="btn btn-cta-white"
+                data-open-modal="Book A Consultation"
+              >
+                Book A Consultation
+              </button>
+              <button
+                type="button"
+                class="btn btn-cta-outline"
+                data-open-modal="General Inquiry"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#home" class="brand-logo footer-logo" aria-label="Home">
+          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="126" height="40" />
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#services">Our Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="footer-copy">&copy; 2026 Compliance Solutions. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CONTACT / CONSULTATION MODAL ==================== -->
+  <div class="modal-backdrop" id="contactModal" hidden aria-hidden="true">
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" class="modal-title">Book A Consultation</h2>
+          <p class="modal-subtitle" id="modalSubtitle">
+            Tell us about your compliance needs and our team will respond within 1 business day.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="modalClose"
+          aria-label="Close modal"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="#282828" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inquiryForm" class="modal-form" novalidate>
+        <input type="hidden" id="inquiryType" name="inquiryType" value="Book A Consultation" />
+        <input type="hidden" id="selectedPlan" name="plan" value="General Inquiry" />
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="name"
+              placeholder="e.g., Rohan Mehta"
+              autocomplete="name"
+              required
+            />
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="emailAddress">Email Address <span class="req">*</span></label>
+            <input
+              type="email"
+              id="emailAddress"
+              name="email"
+              placeholder="you@firm.com"
+              autocomplete="email"
+              required
+            />
+            <span class="field-error" data-error-for="email"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="phoneNumber">Phone Number (optional)</label>
+            <input
+              type="tel"
+              id="phoneNumber"
+              name="phone"
+              placeholder="+91 98765 43210"
+              autocomplete="tel"
+            />
+            <span class="field-error" data-error-for="phone"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="topicSelect">Inquiry Type</label>
+            <select id="topicSelect">
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Get Started">Get Started</option>
+              <option value="Book A Consultation">Book A Consultation</option>
+              <option value="Pricing Plan">Pricing Plan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" id="planSummaryWrap" hidden>
+          <span class="plan-pill" id="planSummaryPill"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="inquiryMessage">How can we help? <span class="req">*</span></label>
+          <textarea
+            id="inquiryMessage"
+            name="message"
+            rows="4"
+            placeholder="Share your firm size, registration status, or compliance questions..."
+            required
+          ></textarea>
+          <span class="field-error" data-error-for="message"></span>
+        </div>
+
+        <div class="form-alert" id="formAlert" hidden role="status"></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline modal-cancel" id="modalCancel">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary modal-submit" id="submitBtn">
+            <span class="btn-label">Submit Request</span>
+            <span class="btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Local SQLite database & runtime data
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & dependencies
+*.log
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,378 @@
+(function () {
+  /* ---------- Splash Screen ---------- */
+  const splashScreen = document.getElementById("splashScreen");
+  const prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (splashScreen) {
+    if (prefersReduced) {
+      splashScreen.hidden = true;
+    } else {
+      document.body.classList.add("is-splashing");
+      setTimeout(() => {
+        splashScreen.classList.add("is-hiding");
+        document.body.classList.remove("is-splashing");
+        setTimeout(() => {
+          splashScreen.hidden = true;
+        }, 720);
+      }, 1400);
+    }
+  }
+
+  const menuToggle = document.getElementById("menuToggle");
+  const drawerClose = document.getElementById("drawerClose");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  const drawerOverlay = document.getElementById("drawerOverlay");
+  const navLinks = document.querySelectorAll(".nav-link, .drawer-link");
+  const header = document.querySelector(".site-header");
+  const scrollProgress = document.getElementById("scrollProgress");
+  const featureCards = document.querySelectorAll(".feature-card");
+  const buttons = document.querySelectorAll(".btn");
+
+  /* ---------- Mobile / Tablet Drawer ---------- */
+  function openDrawer() {
+    mobileDrawer.classList.add("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "false");
+    menuToggle.setAttribute("aria-expanded", "true");
+    drawerOverlay.hidden = false;
+    requestAnimationFrame(() => {
+      drawerOverlay.classList.add("is-visible");
+    });
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeDrawer() {
+    mobileDrawer.classList.remove("is-open");
+    mobileDrawer.setAttribute("aria-hidden", "true");
+    menuToggle.setAttribute("aria-expanded", "false");
+    drawerOverlay.classList.remove("is-visible");
+    document.body.classList.remove("drawer-open");
+    setTimeout(() => {
+      if (!mobileDrawer.classList.contains("is-open")) {
+        drawerOverlay.hidden = true;
+      }
+    }, 250);
+  }
+
+  if (menuToggle && mobileDrawer && drawerOverlay && drawerClose) {
+    menuToggle.addEventListener("click", openDrawer);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerOverlay.addEventListener("click", closeDrawer);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1024 && mobileDrawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+  }
+
+  /* ---------- Active Nav Link ---------- */
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetHref = link.getAttribute("href");
+      navLinks.forEach((item) => {
+        item.classList.toggle("active", item.getAttribute("href") === targetHref);
+      });
+      if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    });
+  });
+
+  /* ---------- Scroll Progress Bar & Header Glass ---------- */
+  function handleScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+    if (scrollProgress) {
+      scrollProgress.style.width = `${percent}%`;
+    }
+
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollTop > 20);
+    }
+  }
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
+
+  /* ---------- Scroll-Triggered Reveals (IntersectionObserver) ---------- */
+  const revealTargets = [
+    { selector: ".why-header", className: "" },
+    { selector: ".why-visual", className: "reveal-left" },
+    { selector: ".feature-card", className: "reveal-right" },
+    { selector: ".section-heading-center", className: "" },
+    { selector: ".pricing-card", className: "" },
+    { selector: ".faq-item", className: "" },
+    { selector: ".contact-cta-card", className: "" },
+  ];
+
+  const allReveals = [];
+  revealTargets.forEach(({ selector, className }) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.classList.add("reveal");
+      if (className) el.classList.add(className);
+      if (selector === ".feature-card" || selector === ".pricing-card") {
+        el.style.transitionDelay = `${index * 0.1}s`;
+      }
+      allReveals.push(el);
+    });
+  });
+
+  if ("IntersectionObserver" in window && allReveals.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+    allReveals.forEach((el) => observer.observe(el));
+  } else {
+    allReveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- Feature Card Mouse Spotlight ---------- */
+  featureCards.forEach((card) => {
+    card.addEventListener("mousemove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty("--mouse-x", `${x}%`);
+      card.style.setProperty("--mouse-y", `${y}%`);
+    });
+  });
+
+  /* ---------- Button Click Ripple ---------- */
+  buttons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      const rect = button.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "btn-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      button.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+
+  /* ---------- FAQ Accordion ---------- */
+  document.querySelectorAll(".faq-item .faq-question").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      const isOpen = item.classList.contains("is-open");
+
+      document.querySelectorAll(".faq-item").forEach((other) => {
+        other.classList.remove("is-open");
+        other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+      });
+
+      if (!isOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* ---------- Contact / Consultation Modal & API Integration ---------- */
+  const modal = document.getElementById("contactModal");
+  const modalClose = document.getElementById("modalClose");
+  const modalCancel = document.getElementById("modalCancel");
+  const modalTitle = document.getElementById("modalTitle");
+  const topicSelect = document.getElementById("topicSelect");
+  const inquiryTypeInput = document.getElementById("inquiryType");
+  const selectedPlanInput = document.getElementById("selectedPlan");
+  const planSummaryWrap = document.getElementById("planSummaryWrap");
+  const planSummaryPill = document.getElementById("planSummaryPill");
+  const inquiryForm = document.getElementById("inquiryForm");
+  const formAlert = document.getElementById("formAlert");
+  const submitBtn = document.getElementById("submitBtn");
+  const submitLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
+  const submitSpinner = submitBtn ? submitBtn.querySelector(".btn-spinner") : null;
+
+  function clearErrors() {
+    document.querySelectorAll(".field-error").forEach((el) => {
+      el.textContent = "";
+    });
+    inquiryForm.querySelectorAll(".is-invalid").forEach((el) => {
+      el.classList.remove("is-invalid");
+    });
+    if (formAlert) {
+      formAlert.hidden = true;
+      formAlert.textContent = "";
+      formAlert.className = "form-alert";
+    }
+  }
+
+  function showAlert(message, type) {
+    formAlert.textContent = message;
+    formAlert.className = `form-alert ${type === "success" ? "is-success" : "is-error"}`;
+    formAlert.hidden = false;
+  }
+
+  function openModal(type, plan) {
+    if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+      closeDrawer();
+    }
+    clearErrors();
+    const safeType = type || "Book A Consultation";
+    modalTitle.textContent = safeType === "Pricing Plan" ? "Inquire About Plan" : safeType;
+    topicSelect.value = safeType;
+    inquiryTypeInput.value = safeType;
+
+    if (plan) {
+      selectedPlanInput.value = plan;
+      planSummaryPill.textContent = `Selected Plan: ${plan}`;
+      planSummaryWrap.hidden = false;
+    } else {
+      selectedPlanInput.value = "General Inquiry";
+      planSummaryWrap.hidden = true;
+    }
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      modal.classList.add("is-open");
+    });
+    document.body.classList.add("drawer-open");
+    setTimeout(() => {
+      const firstInput = document.getElementById("fullName");
+      if (firstInput) firstInput.focus();
+    }, 100);
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+    setTimeout(() => {
+      if (!modal.classList.contains("is-open")) {
+        modal.hidden = true;
+      }
+    }, 220);
+  }
+
+  document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      openModal(trigger.dataset.openModal, trigger.dataset.plan || "");
+    });
+  });
+
+  if (topicSelect) {
+    topicSelect.addEventListener("change", () => {
+      inquiryTypeInput.value = topicSelect.value;
+    });
+  }
+
+  if (modalClose) modalClose.addEventListener("click", closeModal);
+  if (modalCancel) modalCancel.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (modal && modal.classList.contains("is-open")) {
+        closeModal();
+      } else if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+        closeDrawer();
+      }
+    }
+  });
+
+  function setLoading(isLoading) {
+    submitBtn.disabled = isLoading;
+    if (submitLabel) submitLabel.textContent = isLoading ? "Sending..." : "Submit Request";
+    if (submitSpinner) submitSpinner.hidden = !isLoading;
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const payload = {
+        name: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("emailAddress").value.trim(),
+        phone: document.getElementById("phoneNumber").value.trim(),
+        inquiryType: inquiryTypeInput.value,
+        plan: selectedPlanInput.value,
+        message: document.getElementById("inquiryMessage").value.trim(),
+      };
+
+      let hasClientError = false;
+      if (payload.name.length < 2) {
+        document.querySelector('[data-error-for="name"]').textContent =
+          "Please enter your full name (at least 2 characters).";
+        document.getElementById("fullName").classList.add("is-invalid");
+        hasClientError = true;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email)) {
+        document.querySelector('[data-error-for="email"]').textContent =
+          "Please enter a valid email address.";
+        document.getElementById("emailAddress").classList.add("is-invalid");
+        hasClientError = true;
+      }
+      if (payload.message.length < 10) {
+        document.querySelector('[data-error-for="message"]').textContent =
+          "Please enter at least 10 characters describing how we can help.";
+        document.getElementById("inquiryMessage").classList.add("is-invalid");
+        hasClientError = true;
+      }
+
+      if (hasClientError) return;
+
+      setLoading(true);
+      try {
+        const response = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 422 && data.fields) {
+          Object.entries(data.fields).forEach(([field, msg]) => {
+            const errEl = document.querySelector(`[data-error-for="${field}"]`);
+            if (errEl) errEl.textContent = msg;
+          });
+          showAlert("Please fix the highlighted fields and try again.", "error");
+          return;
+        }
+
+        if (!response.ok) {
+          showAlert(
+            data.error || "Unable to submit right now. Please try again shortly.",
+            "error"
+          );
+          return;
+        }
+
+        inquiryForm.reset();
+        planSummaryWrap.hidden = true;
+        showAlert(
+          data.message || "Thank you! Our compliance team will reach out shortly.",
+          "success"
+        );
+      } catch {
+        showAlert(
+          "Could not reach the server. Start the backend with `node server.js` and try again.",
+          "error"
+        );
+      } finally {
+        setLoading(false);
+      }
+    });
+  }
+})();
