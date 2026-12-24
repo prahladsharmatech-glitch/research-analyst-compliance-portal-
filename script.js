@@ -3,20 +3,26 @@
   const splashScreen = document.getElementById("splashScreen");
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHoverFine =
+    window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (splashScreen) {
     if (prefersReduced) {
       splashScreen.hidden = true;
+      document.body.classList.add("page-ready");
     } else {
       document.body.classList.add("is-splashing");
       setTimeout(() => {
         splashScreen.classList.add("is-hiding");
         document.body.classList.remove("is-splashing");
+        document.body.classList.add("page-ready");
         setTimeout(() => {
           splashScreen.hidden = true;
         }, 720);
       }, 1400);
     }
+  } else {
+    document.body.classList.add("page-ready");
   }
 
   const menuToggle = document.getElementById("menuToggle");
@@ -106,6 +112,7 @@
     { selector: ".section-heading-center", className: "" },
     { selector: ".pricing-card", className: "" },
     { selector: ".faq-item", className: "" },
+    { selector: ".stats-strip", className: "" },
     { selector: ".contact-cta-card", className: "" },
   ];
 
@@ -374,5 +381,152 @@
         setLoading(false);
       }
     });
+  }
+
+  /* ---------- Animated Stat Counters ---------- */
+  const counters = document.querySelectorAll("[data-counter]");
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.counter);
+    const decimals = Number(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || "";
+
+    if (prefersReduced || Number.isNaN(target)) {
+      el.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
+
+    const duration = 1500;
+    const startTime = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4); // easeOutQuart
+      const value = target * eased;
+      el.textContent = value.toFixed(decimals) + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = target.toFixed(decimals) + suffix;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if (counters.length > 0) {
+    if ("IntersectionObserver" in window && !prefersReduced) {
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach((el) => counterObserver.observe(el));
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }
+
+  /* ---------- Hero Cursor Aura (Desktop Fine Pointer) ---------- */
+  const heroSection = document.querySelector(".hero-section");
+  if (heroSection && canHoverFine && !prefersReduced) {
+    heroSection.addEventListener("mousemove", (event) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      heroSection.style.setProperty("--cursor-x", `${x}%`);
+      heroSection.style.setProperty("--cursor-y", `${y}%`);
+    });
+  }
+
+  /* ---------- Subtle Parallax Scrolling (rAF-throttled) ---------- */
+  const heroGlow = document.querySelector(".hero-glow");
+  const parallaxVisual = document.querySelector(".hero-visual");
+  let parallaxTicking = false;
+
+  function updateParallax() {
+    parallaxTicking = false;
+    if (prefersReduced || window.innerWidth <= 1024) return;
+    const scrollY = window.scrollY || 0;
+    if (heroGlow) {
+      heroGlow.style.transform = `translate3d(0, ${Math.min(120, scrollY * 0.14)}px, 0)`;
+    }
+    if (parallaxVisual && scrollY < 900) {
+      parallaxVisual.style.transform = `translate3d(0, ${scrollY * 0.06}px, 0)`;
+    }
+  }
+
+  if (!prefersReduced) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!parallaxTicking) {
+          parallaxTicking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- Magnetic Buttons (Desktop Fine Pointer) ---------- */
+  if (canHoverFine && !prefersReduced) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      const strength = 0.22;
+      btn.addEventListener("mousemove", (event) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (event.clientX - rect.left - rect.width / 2) * strength;
+        const y = (event.clientY - rect.top - rect.height / 2) * strength;
+        btn.classList.add("is-magnetic");
+        btn.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.classList.remove("is-magnetic");
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- Subtle 3D Tilt on Feature & Pricing Cards ---------- */
+  if (canHoverFine && !prefersReduced) {
+    document.querySelectorAll(".feature-card, .pricing-card").forEach((card) => {
+      const maxTilt = card.classList.contains("pricing-card") ? 5 : 4;
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - 0.5;
+        const py = (event.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-py * maxTilt).toFixed(2);
+        const ry = (px * maxTilt).toFixed(2);
+        card.classList.add("is-tilting");
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.classList.remove("is-tilting");
+        card.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- Scroll Spy Active Navigation ---------- */
+  const spySections = Array.from(document.querySelectorAll("header[id], section[id]"));
+  if ("IntersectionObserver" in window && spySections.length > 0) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            if (!id) return;
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    spySections.forEach((sec) => spyObserver.observe(sec));
   }
 })();

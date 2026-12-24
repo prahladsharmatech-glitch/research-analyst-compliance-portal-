@@ -168,9 +168,9 @@
         <div class="container hero-inner">
           <div class="hero-content">
             <h1 id="hero-heading" class="hero-title">
-              Simplifying
-              <span class="highlight-word">
-                Compliance
+              <span class="word-mask"><span class="word-inner" style="--w:0">Simplifying</span></span>
+              <span class="highlight-word word-mask">
+                <span class="word-inner" style="--w:1">Compliance</span>
                 <img
                   src="Assets - Images & Icons/underline-Vector.png"
                   alt=""
@@ -178,7 +178,9 @@
                   aria-hidden="true"
                 />
               </span>
-              For Research Analysts
+              <span class="word-mask"><span class="word-inner" style="--w:2">For</span></span>
+              <span class="word-mask"><span class="word-inner" style="--w:3">Research</span></span>
+              <span class="word-mask"><span class="word-inner" style="--w:4">Analysts</span></span>
             </h1>
 
             <p class="hero-description">
@@ -250,6 +252,28 @@
         </div>
       </section>
 
+      <!-- TRUST MARQUEE STRIP -->
+      <div class="trust-marquee" aria-label="Compliance capabilities">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item"><span class="marquee-dot"></span>SEBI Compliance Support</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>End-to-End Regulatory Filings</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Audit &amp; Inspection Readiness</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Pre-Publication Report Review</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Trusted By 250+ Professionals</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>4.8/5 Average Client Rating</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="marquee-item"><span class="marquee-dot"></span>SEBI Compliance Support</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>End-to-End Regulatory Filings</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Audit &amp; Inspection Readiness</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Pre-Publication Report Review</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Trusted By 250+ Professionals</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>4.8/5 Average Client Rating</span>
+          </div>
+        </div>
+      </div>
+
       <!-- SECTION 2: WHY COMPLIANCE MATTERS -->
       <section class="why-section" id="about" aria-labelledby="why-heading">
         <div class="container why-inner">
@@ -279,6 +303,8 @@
                 class="why-image"
                 width="708"
                 height="721"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -336,6 +362,26 @@
                   </p>
                 </div>
               </article>
+            </div>
+          </div>
+
+          <!-- ANIMATED STATS ROW -->
+          <div class="stats-strip" aria-label="Key metrics">
+            <div class="stat-item">
+              <span class="stat-value" data-counter="250" data-suffix="+">0</span>
+              <span class="stat-label">Professionals Trusted</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-counter="4.8" data-decimals="1" data-suffix="/5">0</span>
+              <span class="stat-label">Average Client Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-counter="99" data-suffix="%">0</span>
+              <span class="stat-label">On-Time Filing Rate</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" data-counter="24" data-suffix="h">0</span>
+              <span class="stat-label">Advisor Response SLA</span>
             </div>
           </div>
         </div>
