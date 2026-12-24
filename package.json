@@ -1,0 +1,16 @@
+{
+  "name": "research-analyst-compliance-portal",
+  "version": "1.0.0",
+  "description": "Simplifying Compliance for Research Analysts",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["compliance", "research", "analysts"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/speed-insights": "^1.1.0"
+  }
+}
