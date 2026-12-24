@@ -504,24 +504,6 @@
     );
   }
 
-  /* ---------- Magnetic Buttons (Desktop Fine Pointer) ---------- */
-  if (canHoverFine && !prefersReduced) {
-    document.querySelectorAll(".btn").forEach((btn) => {
-      const strength = 0.22;
-      btn.addEventListener("mousemove", (event) => {
-        const rect = btn.getBoundingClientRect();
-        const x = (event.clientX - rect.left - rect.width / 2) * strength;
-        const y = (event.clientY - rect.top - rect.height / 2) * strength;
-        btn.classList.add("is-magnetic");
-        btn.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-      });
-      btn.addEventListener("mouseleave", () => {
-        btn.classList.remove("is-magnetic");
-        btn.style.transform = "";
-      });
-    });
-  }
-
   /* ---------- Subtle 3D Tilt on Feature & Pricing Cards ---------- */
   if (canHoverFine && !prefersReduced) {
     document.querySelectorAll(".feature-card, .pricing-card").forEach((card) => {

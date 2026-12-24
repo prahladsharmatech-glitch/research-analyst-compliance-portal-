@@ -1184,12 +1184,11 @@ body.is-splashing {
 }
 
 .btn:hover {
-  transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(67, 86, 214, 0.2);
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px rgba(67, 86, 214, 0.16);
 }
 
 .btn-ripple {
@@ -2184,12 +2183,6 @@ body.page-ready .hero-visual {
 .feature-card.is-tilting,
 .pricing-card.is-tilting {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Magnetic Buttons */
-.btn.is-magnetic {
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
 /* Parallax GPU Hint */
