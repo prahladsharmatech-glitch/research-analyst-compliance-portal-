@@ -3,38 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simplifying Compliance for Research Analysts</title>
+  <title>Simplifying Compliance For Research Analysts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ==================== SPLASH SCREEN ==================== -->
-  <div class="splash-screen" id="splashScreen" aria-hidden="true">
-    <div class="splash-aura"></div>
-    <div class="splash-content">
-      <div class="splash-logo-wrap">
-        <span class="splash-ring"></span>
-        <img
-          src="Assets - Images & Icons/Logo.png"
-          alt="Logo"
-          class="splash-logo"
-          width="158"
-          height="50"
-        />
-      </div>
-      <p class="splash-tagline">Simplifying Compliance</p>
-      <div class="splash-bar">
-        <div class="splash-bar-fill"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="page-wrapper">
     <!-- ==================== HEADER / NAVBAR ==================== -->
     <header class="site-header">
@@ -48,42 +26,17 @@
           <a href="#about" class="nav-link">About Us</a>
           <a href="#services" class="nav-link">Our Services</a>
           <a href="#pricing" class="nav-link">Pricing</a>
-          <div class="nav-dropdown" id="complianceDropdown">
-            <button
-              type="button"
-              class="nav-link nav-dropdown-trigger"
-              id="complianceDropdownBtn"
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls="complianceMenu"
-            >
-              <span>Compliance</span>
-              <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div class="nav-dropdown-menu" id="complianceMenu" role="menu">
-              <a href="#compliance" class="dropdown-item" role="menuitem" data-compliance-tab="charter">
-                <strong>Investor Charter &amp; Disclosures</strong>
-                <span>Registration, conflicts &amp; MITC</span>
-              </a>
-              <a href="#compliance" class="dropdown-item" role="menuitem" data-compliance-tab="grievance">
-                <strong>Grievance Redressal</strong>
-                <span>Monthly complaint board &amp; SCORES</span>
-              </a>
-            </div>
-          </div>
           <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#contact" class="nav-link" data-open-modal="General Inquiry">Contact</a>
         </nav>
 
         <div class="header-actions">
           <button
             type="button"
             class="btn btn-primary header-cta"
-            data-open-modal="Get Started"
+            data-open-modal="General Inquiry"
           >
-            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M15.556 14.548l-.455.453s-1.083 1.076-4.038-1.862c-2.955-2.937-1.872-4.013-1.872-4.013l.287-.286c.707-.702.774-1.83.157-2.654L8.374 4.51C7.61 3.495 6.135 3.36 5.26 4.23L3.69 5.79c-.433.43-.723.988-.688 1.608.09 1.586.808 5.001 4.812 8.98 4.247 4.222 8.232 4.39 9.86 4.238.517-.048.965-.31 1.326-.67l1.42-1.41c.96-.955.69-2.593-.538-3.26l-1.91-1.038c-.806-.438-1.787-.308-2.416.31z"
                 stroke="currentColor"
@@ -92,7 +45,7 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span>Get Started</span>
+            <span>Contact Us</span>
           </button>
 
           <button
@@ -119,7 +72,7 @@
     >
       <div class="drawer-header">
         <a href="#home" class="brand-logo drawer-logo" aria-label="Home">
-          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="122" height="39" />
+          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="126" height="40" />
         </a>
         <button
           type="button"
@@ -127,11 +80,11 @@
           id="drawerClose"
           aria-label="Close menu"
         >
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M6 6L18 18M18 6L6 18"
               stroke="#4356D6"
-              stroke-width="2.5"
+              stroke-width="2.4"
               stroke-linecap="round"
             />
           </svg>
@@ -140,31 +93,27 @@
 
       <nav class="drawer-nav" aria-label="Drawer links">
         <a href="#home" class="drawer-link active">
-          <img src="Assets - Images & Icons/Home.png" alt="" width="24" height="24" aria-hidden="true" />
+          <img src="Assets - Images & Icons/Home.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>Home</span>
         </a>
         <a href="#about" class="drawer-link">
-          <img src="Assets - Images & Icons/AboutUs.png" alt="" width="24" height="24" aria-hidden="true" />
+          <img src="Assets - Images & Icons/AboutUs.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>About Us</span>
         </a>
         <a href="#services" class="drawer-link">
-          <img src="Assets - Images & Icons/Our Services.png" alt="" width="24" height="24" aria-hidden="true" />
+          <img src="Assets - Images & Icons/Our Services.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>Our Services</span>
         </a>
         <a href="#pricing" class="drawer-link">
-          <img src="Assets - Images & Icons/Pricing.png" alt="" width="24" height="24" aria-hidden="true" />
+          <img src="Assets - Images & Icons/Pricing.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>Pricing</span>
         </a>
-        <a href="#compliance" class="drawer-link" data-compliance-tab="charter">
-          <img src="Assets - Images & Icons/Regulatory Clarity.png" alt="" width="24" height="24" aria-hidden="true" />
-          <span>Compliance</span>
-        </a>
         <a href="#faq" class="drawer-link">
-          <img src="Assets - Images & Icons/FAQ.png" alt="" width="24" height="24" aria-hidden="true" />
+          <img src="Assets - Images & Icons/FAQ.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>FAQ</span>
         </a>
-        <a href="#contact" class="drawer-link">
-          <img src="Assets - Images & Icons/Contact.png" alt="" width="24" height="24" aria-hidden="true" />
+        <a href="#contact" class="drawer-link" data-open-modal="General Inquiry">
+          <img src="Assets - Images & Icons/Contact.png" alt="" width="22" height="22" aria-hidden="true" />
           <span>Contact</span>
         </a>
       </nav>
@@ -175,16 +124,7 @@
           class="btn btn-primary drawer-cta"
           data-open-modal="General Inquiry"
         >
-          <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M15.556 14.548l-.455.453s-1.083 1.076-4.038-1.862c-2.955-2.937-1.872-4.013-1.872-4.013l.287-.286c.707-.702.774-1.83.157-2.654L8.374 4.51C7.61 3.495 6.135 3.36 5.26 4.23L3.69 5.79c-.433.43-.723.988-.688 1.608.09 1.586.808 5.001 4.812 8.98 4.247 4.222 8.232 4.39 9.86 4.238.517-.048.965-.31 1.326-.67l1.42-1.41c.96-.955.69-2.593-.538-3.26l-1.91-1.038c-.806-.438-1.787-.308-2.416.31z"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span>Contact Us</span>
+          Contact Us
         </button>
       </div>
     </aside>
@@ -193,29 +133,29 @@
     <main>
       <!-- SECTION 1: HERO -->
       <section class="hero-section" id="home" aria-labelledby="hero-heading">
-        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-inner">
           <div class="hero-content">
             <h1 id="hero-heading" class="hero-title">
-              <span class="word-mask"><span class="word-inner" style="--w:0">Simplifying</span></span>
-              <span class="highlight-word word-mask">
-                <span class="word-inner" style="--w:1">Compliance</span>
+              <span class="hero-word-block">Simplifying</span>
+              <span class="highlight-word">
+                Compliance
                 <img
                   src="Assets - Images & Icons/underline-Vector.png"
                   alt=""
                   class="title-underline"
+                  width="350"
+                  height="15"
                   aria-hidden="true"
                 />
               </span>
-              <span class="word-mask"><span class="word-inner" style="--w:2">For</span></span>
-              <span class="word-mask"><span class="word-inner" style="--w:3">Research</span></span>
-              <span class="word-mask"><span class="word-inner" style="--w:4">Analysts</span></span>
+              For<br class="hero-br-all" />
+              Research Analysts
             </h1>
 
             <p class="hero-description">
-              Stay focused on your insights—we’ll handle the compliance. Our expert
-              solutions ensure your research practices meet every regulatory
-              requirement with confidence and ease.
+              Stay Focused On Your Insights—We'll Handle The Compliance. Our Expert
+              Solutions Ensure Your Research Practices Meet Every Regulatory
+              Requirement With Confidence And Ease
             </p>
 
             <ul class="hero-features">
@@ -223,31 +163,31 @@
                 <img
                   src="Assets - Images & Icons/check-sign.png"
                   alt=""
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   aria-hidden="true"
                 />
-                <span>End-to-end compliance support</span>
+                <span>End-To-End Compliance Support</span>
               </li>
               <li>
                 <img
                   src="Assets - Images & Icons/check-sign.png"
                   alt=""
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   aria-hidden="true"
                 />
-                <span>Regulatory filings made simple</span>
+                <span>Regulatory Filings Made Simple</span>
               </li>
               <li>
                 <img
                   src="Assets - Images & Icons/check-sign.png"
                   alt=""
-                  width="24"
-                  height="24"
+                  width="22"
+                  height="22"
                   aria-hidden="true"
                 />
-                <span>Tailored solutions for independent analysts &amp; firms</span>
+                <span>Tailored Solutions For Independent Analysts &amp; Firms</span>
               </li>
             </ul>
 
@@ -281,54 +221,45 @@
         </div>
       </section>
 
-      <!-- TRUST MARQUEE STRIP -->
-      <div class="trust-marquee" aria-label="Compliance capabilities">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-item"><span class="marquee-dot"></span>SEBI Compliance Support</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>End-to-End Regulatory Filings</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Audit &amp; Inspection Readiness</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Pre-Publication Report Review</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Trusted By 250+ Professionals</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>4.8/5 Average Client Rating</span>
-          </div>
-          <div class="marquee-group" aria-hidden="true">
-            <span class="marquee-item"><span class="marquee-dot"></span>SEBI Compliance Support</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>End-to-End Regulatory Filings</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Audit &amp; Inspection Readiness</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Pre-Publication Report Review</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>Trusted By 250+ Professionals</span>
-            <span class="marquee-item"><span class="marquee-dot"></span>4.8/5 Average Client Rating</span>
-          </div>
-        </div>
-      </div>
-
       <!-- SECTION 2: WHY COMPLIANCE MATTERS -->
       <section class="why-section" id="about" aria-labelledby="why-heading">
         <div class="container why-inner">
           <div class="why-header">
-            <h2 id="why-heading" class="why-title">
-              Why <span class="text-primary">Compliance Matters</span> for Research Analysts
-            </h2>
+            <div class="why-title-wrap">
+              <h2 id="why-heading" class="why-title">
+                Why <span class="text-primary">Compliance Matters</span> For Research Analysts
+              </h2>
+              <img
+                src="Assets - Images & Icons/Vector2.png"
+                alt=""
+                class="decorative-arrow decorative-arrow-desktop"
+                width="36"
+                height="129"
+                aria-hidden="true"
+              />
+            </div>
+
             <p class="why-description">
-              In today’s regulatory environment, even a small oversight can lead to
-              penalties, reputational risks, and loss of client trust. We help Research
-              Analysts and firms navigate complex compliance requirements so they can
-              focus on delivering high-quality research without worry.
+              In Today's Regulatory Environment, Even A Small Oversight Can Lead To
+              Penalties, Reputational Risks, And Loss Of Client Trust. We Help Research
+              Analysts And Firms Navigate Complex Compliance Requirements So They Can
+              Focus On Delivering High-Quality Research Without Worry.
             </p>
-            <img
-              src="Assets - Images & Icons/Vector2.png"
-              alt=""
-              class="decorative-arrow"
-              aria-hidden="true"
-            />
           </div>
 
           <div class="why-grid" id="services">
             <div class="why-visual">
               <img
+                src="Assets - Images & Icons/Vector2.png"
+                alt=""
+                class="decorative-arrow decorative-arrow-mobile"
+                width="36"
+                height="129"
+                aria-hidden="true"
+              />
+              <img
                 src="Assets - Images & Icons/Section2-Image.png"
-                alt="Analyst reviewing compliance metrics and performance charts"
+                alt="Analytics dashboard with pie chart, bar charts, person sitting with laptop, and plant decoration"
                 class="why-image"
                 width="708"
                 height="721"
@@ -337,80 +268,70 @@
               />
             </div>
 
-            <div class="why-cards">
-              <article class="feature-card">
-                <div class="card-icon">
-                  <img
-                    src="Assets - Images & Icons/Regulatory Clarity.png"
-                    alt=""
-                    width="36"
-                    height="36"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div class="card-body">
-                  <h3 class="card-title">Regulatory Clarity</h3>
-                  <p class="card-text">
-                    We decode complex compliance rules into simple, actionable steps.
-                  </p>
-                </div>
-              </article>
+            <div class="why-cards-wrap">
+              <img
+                src="Assets - Images & Icons/Vector1.png"
+                alt=""
+                class="decorative-chevrons decorative-chevrons-mobile"
+                width="138"
+                height="35"
+                aria-hidden="true"
+              />
+              <div class="why-cards">
+                <article class="feature-card">
+                  <div class="card-icon">
+                    <img
+                      src="Assets - Images & Icons/Regulatory Clarity.png"
+                      alt=""
+                      width="36"
+                      height="36"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="card-body">
+                    <h3 class="card-title">Regulatory Clarity</h3>
+                    <p class="card-text">
+                      We Decode Complex Compliance Rules Into Simple, Actionable Steps.
+                    </p>
+                  </div>
+                </article>
 
-              <article class="feature-card">
-                <div class="card-icon">
-                  <img
-                    src="Assets - Images & Icons/Hassle-Free Filings Clarity.png"
-                    alt=""
-                    width="36"
-                    height="36"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div class="card-body">
-                  <h3 class="card-title">Hassle-Free Filings Clarity</h3>
-                  <p class="card-text">
-                    From registration to ongoing reporting—we manage it end-to-end.
-                  </p>
-                </div>
-              </article>
+                <article class="feature-card">
+                  <div class="card-icon">
+                    <img
+                      src="Assets - Images & Icons/Hassle-Free Filings Clarity.png"
+                      alt=""
+                      width="36"
+                      height="36"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="card-body">
+                    <h3 class="card-title">Hassle-Free Filings Clarity</h3>
+                    <p class="card-text">
+                      From Registration To Ongoing Reporting—We Manage It End-To-End.
+                    </p>
+                  </div>
+                </article>
 
-              <article class="feature-card">
-                <div class="card-icon">
-                  <img
-                    src="Assets - Images & Icons/Risk Protection.png"
-                    alt=""
-                    width="36"
-                    height="36"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div class="card-body">
-                  <h3 class="card-title">Risk Protection</h3>
-                  <p class="card-text">
-                    Stay ahead of audits, inspections, and compliance gaps with proactive support.
-                  </p>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- ANIMATED STATS ROW -->
-          <div class="stats-strip" aria-label="Key metrics">
-            <div class="stat-item">
-              <span class="stat-value" data-counter="250" data-suffix="+">0</span>
-              <span class="stat-label">Professionals Trusted</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value" data-counter="4.8" data-decimals="1" data-suffix="/5">0</span>
-              <span class="stat-label">Average Client Rating</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value" data-counter="99" data-suffix="%">0</span>
-              <span class="stat-label">On-Time Filing Rate</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value" data-counter="24" data-suffix="h">0</span>
-              <span class="stat-label">Advisor Response SLA</span>
+                <article class="feature-card">
+                  <div class="card-icon">
+                    <img
+                      src="Assets - Images & Icons/Risk Protection.png"
+                      alt=""
+                      width="36"
+                      height="36"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div class="card-body">
+                    <h3 class="card-title">Risk Protection</h3>
+                    <p class="card-text">
+                      Stay Ahead Of Audits, Inspections, And Compliance Gaps With Proactive Support.
+                    </p>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
         </div>
@@ -418,596 +339,13 @@
         <img
           src="Assets - Images & Icons/Vector1.png"
           alt=""
-          class="decorative-chevrons"
+          class="decorative-chevrons decorative-chevrons-desktop"
+          width="138"
+          height="35"
           aria-hidden="true"
         />
       </section>
-
-      <!-- SECTION 3: PRICING -->
-      <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
-        <div class="container">
-          <div class="section-heading-center">
-            <h2 id="pricing-heading" class="section-title">
-              Transparent <span class="text-primary">Pricing Plans</span>
-            </h2>
-            <p class="section-subtitle">
-              Flexible compliance support tailored for independent research analysts and growing advisory firms.
-            </p>
-          </div>
-
-          <div class="pricing-grid">
-            <article class="pricing-card">
-              <div class="pricing-top">
-                <h3 class="plan-name">Starter</h3>
-                <p class="plan-desc">For independent analysts getting registered and compliant.</p>
-                <div class="plan-price">
-                  <span class="price-amount">$149</span>
-                  <span class="price-period">/ month</span>
-                </div>
-              </div>
-              <ul class="plan-features">
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Initial registration guidance</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Quarterly regulatory filing reminders</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Standard disclosure templates</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Email support (48h response)</span>
-                </li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-outline plan-btn"
-                data-open-modal="Pricing Plan"
-                data-plan="Starter ($149/mo)"
-              >
-                Choose Starter
-              </button>
-            </article>
-
-            <article class="pricing-card is-featured">
-              <span class="plan-badge">Most Popular</span>
-              <div class="pricing-top">
-                <h3 class="plan-name">Professional</h3>
-                <p class="plan-desc">End-to-end compliance management for active analysts.</p>
-                <div class="plan-price">
-                  <span class="price-amount">$299</span>
-                  <span class="price-period">/ month</span>
-                </div>
-              </div>
-              <ul class="plan-features">
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Complete filing preparation &amp; submission</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Pre-publication report review</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Proactive audit readiness checks</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Dedicated compliance advisor</span>
-                </li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-primary plan-btn"
-                data-open-modal="Pricing Plan"
-                data-plan="Professional ($299/mo)"
-              >
-                Choose Professional
-              </button>
-            </article>
-
-            <article class="pricing-card">
-              <div class="pricing-top">
-                <h3 class="plan-name">Enterprise Firm</h3>
-                <p class="plan-desc">Custom governance and oversight for multi-analyst teams.</p>
-                <div class="plan-price">
-                  <span class="price-amount">Custom</span>
-                  <span class="price-period">annual billing</span>
-                </div>
-              </div>
-              <ul class="plan-features">
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Multi-seat compliance workflows</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Mock inspections &amp; audit defense</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Custom policy &amp; archive management</span>
-                </li>
-                <li>
-                  <img src="Assets - Images & Icons/check-sign.png" alt="" width="20" height="20" aria-hidden="true" />
-                  <span>Priority SLA &amp; quarterly workshops</span>
-                </li>
-              </ul>
-              <button
-                type="button"
-                class="btn btn-outline plan-btn"
-                data-open-modal="Pricing Plan"
-                data-plan="Enterprise Firm (Custom)"
-              >
-                Contact Sales
-              </button>
-            </article>
-          </div>
-
-          <div class="sample-report-bar">
-            <div class="sample-report-copy">
-              <strong>Want to see how our compliant research looks?</strong>
-              <span>Preview a sample structured report with target, stop loss, rationale, and disclosures.</span>
-            </div>
-            <button
-              type="button"
-              class="btn btn-primary sample-report-trigger"
-              id="openSampleReport"
-            >
-              <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg>
-              <span>View Sample Report</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3.5: COMPLIANCE (INVESTOR CHARTER & GRIEVANCE REDRESSAL) -->
-      <section class="compliance-section" id="compliance" aria-labelledby="compliance-heading">
-        <div class="container">
-          <div class="section-heading-center">
-            <h2 id="compliance-heading" class="section-title">
-              Regulatory <span class="text-primary">Compliance &amp; Disclosures</span>
-            </h2>
-            <p class="section-subtitle">
-              Transparent investor charter details, conflict disclosures, and monthly grievance redressal status.
-            </p>
-          </div>
-
-          <div class="compliance-tabs" role="tablist" aria-label="Compliance disclosures">
-            <button
-              type="button"
-              class="compliance-tab is-active"
-              role="tab"
-              aria-selected="true"
-              aria-controls="panel-charter"
-              id="tab-charter"
-              data-tab-target="charter"
-            >
-              Investor Charter &amp; Disclosures
-            </button>
-            <button
-              type="button"
-              class="compliance-tab"
-              role="tab"
-              aria-selected="false"
-              aria-controls="panel-grievance"
-              id="tab-grievance"
-              data-tab-target="grievance"
-            >
-              Grievance Redressal (Complaint Board)
-            </button>
-          </div>
-
-          <!-- TAB PANEL 1: INVESTOR CHARTER -->
-          <div
-            class="compliance-panel is-active"
-            id="panel-charter"
-            role="tabpanel"
-            aria-labelledby="tab-charter"
-          >
-            <div class="disclosure-grid">
-              <article class="disclosure-card">
-                <h3 class="disclosure-title">Registration Details</h3>
-                <dl class="disclosure-list">
-                  <div>
-                    <dt>Entity Type</dt>
-                    <dd>SEBI Registered Research Analyst (Template)</dd>
-                  </div>
-                  <div>
-                    <dt>Registration No.</dt>
-                    <dd>INH000XXXXXX (Placeholder)</dd>
-                  </div>
-                  <div>
-                    <dt>Validity</dt>
-                    <dd>Perpetual (Subject to periodic compliance)</dd>
-                  </div>
-                  <div>
-                    <dt>Registered Office</dt>
-                    <dd>Mumbai, Maharashtra, India</dd>
-                  </div>
-                </dl>
-              </article>
-
-              <article class="disclosure-card">
-                <h3 class="disclosure-title">Conflict-of-Interest Disclosures</h3>
-                <ul class="disclosure-bullets">
-                  <li>Research analysts maintain strict independence between research reports and commercial engagements.</li>
-                  <li>Any material financial interest (1% or more shareholding) in covered securities is disclosed directly inside the report.</li>
-                  <li>Compensation is never linked to specific investment banking, brokerage, or recommendation outcomes.</li>
-                  <li>Third-party data sources are vetted and cited for audit traceability.</li>
-                </ul>
-              </article>
-
-              <article class="disclosure-card disclosure-card-wide">
-                <h3 class="disclosure-title">Most Important Terms &amp; Conditions (MITC)</h3>
-                <div class="mitc-grid">
-                  <div class="mitc-item">
-                    <strong>No Guaranteed Returns</strong>
-                    <p>Recommendations are based on public information and analytical models; markets carry inherent risk.</p>
-                  </div>
-                  <div class="mitc-item">
-                    <strong>Advisory Scope</strong>
-                    <p>Services cover research reports and general market insights, not discretionary portfolio execution.</p>
-                  </div>
-                  <div class="mitc-item">
-                    <strong>Fee Transparency</strong>
-                    <p>All subscription fees are collected strictly via documented, regulated banking channels—never cash.</p>
-                  </div>
-                  <div class="mitc-item">
-                    <strong>Investor Rights</strong>
-                    <p>Clients are entitled to timely disclosures, transparent billing, and fair grievance escalation.</p>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <!-- TAB PANEL 2: GRIEVANCE REDRESSAL -->
-          <div
-            class="compliance-panel"
-            id="panel-grievance"
-            role="tabpanel"
-            aria-labelledby="tab-grievance"
-            hidden
-          >
-            <div class="table-card">
-              <div class="table-card-head">
-                <div>
-                  <h3 class="disclosure-title">Monthly Complaint Board</h3>
-                  <p class="table-note">Illustrative sample format showing monthly grievance tracking metrics.</p>
-                </div>
-              </div>
-              <div class="table-scroll">
-                <table class="complaint-table">
-                  <thead>
-                    <tr>
-                      <th>Sr. No.</th>
-                      <th>Month</th>
-                      <th>Pending from last month</th>
-                      <th>Received</th>
-                      <th>Resolved</th>
-                      <th>Total Pending</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>1</td>
-                      <td>July 2026</td>
-                      <td>0</td>
-                      <td>1</td>
-                      <td>1</td>
-                      <td><span class="status-pill is-clear">0</span></td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>August 2026</td>
-                      <td>0</td>
-                      <td>2</td>
-                      <td>2</td>
-                      <td><span class="status-pill is-clear">0</span></td>
-                    </tr>
-                    <tr>
-                      <td>3</td>
-                      <td>September 2026</td>
-                      <td>0</td>
-                      <td>0</td>
-                      <td>0</td>
-                      <td><span class="status-pill is-clear">0</span></td>
-                    </tr>
-                    <tr>
-                      <td>4</td>
-                      <td>October 2026</td>
-                      <td>0</td>
-                      <td>1</td>
-                      <td>1</td>
-                      <td><span class="status-pill is-clear">0</span></td>
-                    </tr>
-                    <tr>
-                      <td>5</td>
-                      <td>November 2026</td>
-                      <td>0</td>
-                      <td>1</td>
-                      <td>0</td>
-                      <td><span class="status-pill is-pending">1</span></td>
-                    </tr>
-                    <tr>
-                      <td>6</td>
-                      <td>December 2026</td>
-                      <td>1</td>
-                      <td>0</td>
-                      <td>1</td>
-                      <td><span class="status-pill is-clear">0</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="officer-card">
-              <div class="officer-info">
-                <h3 class="disclosure-title">Compliance Officer Contact</h3>
-                <p><strong>Name:</strong> Compliance Desk (Placeholder)</p>
-                <p><strong>Email:</strong> compliance@researchportal-example.com</p>
-                <p><strong>Phone:</strong> +91 22 4000 0000 (Mon–Fri, 10:00 AM – 6:00 PM IST)</p>
-              </div>
-              <div class="officer-actions">
-                <a
-                  href="https://scores.sebi.gov.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline"
-                >
-                  Visit SCORES Portal ↗
-                </a>
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  data-open-modal="General Inquiry"
-                >
-                  Raise a Grievance
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4: FAQ -->
-      <section class="faq-section" id="faq" aria-labelledby="faq-heading">
-        <div class="container faq-inner">
-          <div class="section-heading-center">
-            <h2 id="faq-heading" class="section-title">
-              Frequently Asked <span class="text-primary">Questions</span>
-            </h2>
-            <p class="section-subtitle">
-              Quick answers about how we simplify regulatory compliance for research analysts.
-            </p>
-          </div>
-
-          <div class="faq-list">
-            <div class="faq-item is-open">
-              <button type="button" class="faq-question" aria-expanded="true">
-                <span>Who is this compliance service designed for?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  We support independent Research Analysts, boutique advisory practices, and
-                  institutional research teams who want reliable regulatory filings, disclosure
-                  reviews, and proactive audit readiness without maintaining a large in-house legal team.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>Do you handle registration and ongoing periodic filings?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Yes. From initial application documentation and policy setup to recurring
-                  quarterly and annual compliance filings, we manage deadlines and submissions
-                  end-to-end so nothing falls through the cracks.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>How quickly can we get started after booking a consultation?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  After your discovery consultation, onboarding typically completes within 3 to 5
-                  business days. We review your current disclosures, flag urgent compliance gaps,
-                  and set up your filing calendar right away.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>How do you prepare our firm for regulatory audits or inspections?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  We run structured pre-audit checklists, verify record retention across reports
-                  and client disclosures, and help you respond swiftly with organized evidence
-                  packets whenever regulators request documentation.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>Can we upgrade or switch plans as our team grows?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Absolutely. You can move between Starter, Professional, and Enterprise plans
-                  at any billing cycle with zero disruption to your active compliance schedule.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: CONTACT CTA -->
-      <section class="contact-cta-section" id="contact" aria-labelledby="contact-heading">
-        <div class="container">
-          <div class="contact-cta-card">
-            <div class="contact-cta-copy">
-              <h2 id="contact-heading" class="contact-cta-title">
-                Ready to Simplify Your Compliance Workflow?
-              </h2>
-              <p class="contact-cta-text">
-                Speak with a specialist to review your regulatory requirements and get a
-                tailored compliance roadmap.
-              </p>
-            </div>
-            <div class="contact-cta-actions">
-              <button
-                type="button"
-                class="btn btn-cta-white"
-                data-open-modal="Book A Consultation"
-              >
-                Book A Consultation
-              </button>
-              <button
-                type="button"
-                class="btn btn-cta-outline"
-                data-open-modal="General Inquiry"
-              >
-                Contact Us
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <a href="#home" class="brand-logo footer-logo" aria-label="Home">
-          <img src="Assets - Images & Icons/Logo.png" alt="Logo" width="126" height="40" />
-        </a>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#services">Our Services</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#compliance">Compliance</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <p class="footer-copy">&copy; 2026 Compliance Solutions. All rights reserved.</p>
-      </div>
-      <div class="disclaimer-strip" role="note" aria-label="Market risk disclaimer">
-        <div class="container">
-          <p>
-            <strong>Disclaimer:</strong> Investments in securities market are subject to market
-            risks. Read all the related documents carefully before investing.
-          </p>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ==================== SAMPLE RESEARCH REPORT MODAL ==================== -->
-  <div class="modal-backdrop" id="reportModal" hidden aria-hidden="true">
-    <div
-      class="modal-dialog modal-dialog-wide"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="reportModalTitle"
-    >
-      <div class="modal-header">
-        <div>
-          <span class="report-chip">Illustrative Sample Report</span>
-          <h2 id="reportModalTitle" class="modal-title">Acme Tech Industries Ltd.</h2>
-          <p class="modal-subtitle">NSE: ACMETECH &bull; Information Technology &bull; Equity Research</p>
-        </div>
-        <button
-          type="button"
-          class="modal-close"
-          id="reportModalClose"
-          aria-label="Close sample report"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6 6L18 18M18 6L6 18" stroke="#282828" stroke-width="2.2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="report-metrics">
-        <div class="report-metric">
-          <span class="metric-label">Recommendation</span>
-          <span class="rec-badge is-buy">BUY</span>
-        </div>
-        <div class="report-metric">
-          <span class="metric-label">Current Price</span>
-          <strong class="metric-value">₹1,265</strong>
-        </div>
-        <div class="report-metric">
-          <span class="metric-label">Target Price</span>
-          <strong class="metric-value is-target">₹1,480 <small>(+17.0%)</small></strong>
-        </div>
-        <div class="report-metric">
-          <span class="metric-label">Stop Loss</span>
-          <strong class="metric-value is-sl">₹1,190</strong>
-        </div>
-      </div>
-
-      <div class="report-body">
-        <div class="report-block">
-          <h3>Investment Rationale</h3>
-          <ul class="disclosure-bullets">
-            <li>Consistent 18% YoY recurring cloud revenue growth supported by multi-year enterprise contracts.</li>
-            <li>Operating margin expansion of ~160 bps driven by automation and lower subcontractor costs.</li>
-            <li>Strong net-cash balance sheet with healthy free cash flow conversion over the last 6 quarters.</li>
-          </ul>
-        </div>
-
-        <div class="report-block">
-          <h3>Key Risks</h3>
-          <p>
-            Currency volatility, potential slowdown in client IT budgets, and margin pressure from
-            talent attrition remain primary downside risks.
-          </p>
-        </div>
-
-        <div class="report-disclaimer">
-          <strong>Sample Disclosure:</strong> This preview uses fictional data solely to demonstrate
-          report layout and compliance formatting. It is not investment advice.
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn-outline" id="reportCloseFooter">Close Preview</button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          id="reportRequestBtn"
-          data-open-modal="Book A Consultation"
-        >
-          Request Full Template
-        </button>
-      </div>
-    </div>
   </div>
 
   <!-- ==================== CONTACT / CONSULTATION MODAL ==================== -->
@@ -1021,7 +359,7 @@
       <div class="modal-header">
         <div>
           <h2 id="modalTitle" class="modal-title">Book A Consultation</h2>
-          <p class="modal-subtitle" id="modalSubtitle">
+          <p class="modal-subtitle">
             Tell us about your compliance needs and our team will respond within 1 business day.
           </p>
         </div>
@@ -1088,13 +426,8 @@
               <option value="General Inquiry">General Inquiry</option>
               <option value="Get Started">Get Started</option>
               <option value="Book A Consultation">Book A Consultation</option>
-              <option value="Pricing Plan">Pricing Plan</option>
             </select>
           </div>
-        </div>
-
-        <div class="form-field" id="planSummaryWrap" hidden>
-          <span class="plan-pill" id="planSummaryPill"></span>
         </div>
 
         <div class="form-field">
